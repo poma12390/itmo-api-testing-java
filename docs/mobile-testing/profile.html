@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Профиль</title>
+<style>
+  body { margin: 0; background: #f2f5f9; color: #17212b; font: 16px system-ui; }
+  main { box-sizing: border-box; max-width: 480px; margin: auto; padding: 24px 16px; }
+  section { margin: 16px 0; padding: 18px; border: 1px solid #dae1e9; border-radius: 14px; background: white; }
+  h1 { margin: 0 0 16px; font-size: 28px; }
+  h2 { margin: 0 0 8px; font-size: 20px; }
+  p, ul { margin: 8px 0; }
+  ul { padding-left: 20px; }
+  button { width: 100%; min-height: 48px; font: inherit; color: white; background: #2357a5; border: 0; border-radius: 9px; }
+  button:disabled { opacity: .6; }
+  #status { color: #3f4a58; }
+  #status[data-error] { color: #982421; }
+</style>
+<main>
+  <h1>Профиль</h1>
+  <section aria-labelledby="name">
+    <h2 id="name">Загрузка…</h2>
+    <p id="unread"></p>
+  </section>
+  <button id="refresh" type="button" disabled>Обновить профиль</button>
+  <p id="status" role="status"></p>
+  <section aria-labelledby="posts-heading">
+    <h2 id="posts-heading">Последние записи</h2>
+    <ul id="posts"></ul>
+  </section>
+</main>
+<script>
+  const name = document.querySelector("#name");
+  const posts = document.querySelector("#posts");
+  const status = document.querySelector("#status");
+  const refresh = document.querySelector("#refresh");
+  const unread = document.querySelector("#unread");
+
+  async function request(action) {
+    const result = await fetch("/" + action, { method: "POST" });
+    if (!result.ok) throw new Error("HTTP " + result.status);
+    return result.json();
+  }
+
+  async function loadProfile(action) {
+    refresh.disabled = true;
+    status.removeAttribute("data-error");
+    status.textContent = "Обновление…";
+    try {
+      const result = await request(action);
+      name.textContent = result.profile.name;
+      if (result.posts) {
+        posts.replaceChildren(...result.posts.map(text => {
+          const item = document.createElement("li");
+          item.textContent = text;
+          return item;
+        }));
+        status.textContent = "Профиль загружен";
+      } else {
+        status.setAttribute("data-error", "");
+        status.textContent = "Не удалось обновить записи. Показаны предыдущие.";
+      }
+    } catch {
+      status.setAttribute("data-error", "");
+      status.textContent = "Не удалось загрузить профиль.";
+    } finally {
+      refresh.disabled = false;
+    }
+  }
+
+  refresh.addEventListener("click", () => loadProfile("refresh"));
+  loadProfile("open").then(async () => {
+    try {
+      unread.textContent = "Непрочитанных уведомлений: " + (await request("poll")).unread;
+    } catch {
+      unread.textContent = "Уведомления недоступны";
+    }
+  });
+</script>
+</html>

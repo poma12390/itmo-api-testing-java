@@ -1,0 +1,10 @@
+2026-11-29T16:35:08.409+03:00 I/Profile [open-001] open
+2026-11-29T16:35:08.415+03:00 I/API [open-001] GET /api/profile/42 -> 200 {"id": 42, "name": "Алекс Смирнов"}
+2026-11-29T16:35:08.417+03:00 I/API [open-001] GET /api/profile/42/posts?limit=3 -> 200 {"items": ["Первая запись"]}
+2026-11-29T16:35:08.422+03:00 I/Profile [poll-002] poll
+2026-11-29T16:35:08.424+03:00 I/API [poll-002] GET /api/notifications/unread -> 200 {"unread": 1}
+2026-11-29T16:35:08.528+03:00 I/Profile [refresh-003] refresh
+2026-11-29T16:35:08.530+03:00 I/API [refresh-003] GET /api/profile/42 -> 200 {"id": 42, "name": "Алекс Смирнов"}
+2026-11-29T16:35:08.532+03:00 I/API [refresh-003] GET /api/profile/42/posts?limit=3 -> 503 {"error": "posts_unavailable"}
+2026-11-29T16:35:08.532+03:00 W/Profile [refresh-003] posts update skipped; HTTP 503
+2026-11-29T16:35:08.645+03:00 E/TLS [proxy-check] CA/hostname OK; certificate pin mismatch; HTTP not sent
