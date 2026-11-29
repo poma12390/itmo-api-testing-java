@@ -1,7 +1,7 @@
 """Локальный стенд для обновления профиля и сравнения HTTPS-трафика."""
 
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, suppress
 from datetime import datetime
 import hashlib
 import html
@@ -73,7 +73,10 @@ class Proxy(Handler):
         self.send_response_only(200, "Connection established")
         self.end_headers()
         lab.log("proxy", f"{client} CONNECT {self.path} -> 200")
-        with lab.proxy_tls.wrap_socket(self.connection, server_side=True) as tunnel:
+        # The app can close the TLS connection immediately after rejecting the pin.
+        with suppress(ConnectionResetError, ssl.SSLEOFError), lab.proxy_tls.wrap_socket(
+            self.connection, server_side=True
+        ) as tunnel:
             class Forward(Handler):
                 def do_GET(self):
                     upstream = HTTPSConnection(HOST, lab.origin_port, context=lab.trust, timeout=5)
