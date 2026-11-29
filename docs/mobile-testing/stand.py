@@ -18,7 +18,7 @@ HOST = "127.0.0.1"
 PROFILE = "/api/profile/42"
 POSTS = "/api/profile/42/posts?limit=3"
 UNREAD = "/api/notifications/unread"
-PROFILE_DATA = {"id": 42, "name": "Алекс Смирнов"}
+PROFILE_DATA = {"id": 42, "name": "Роман Кочнев"}
 HTML = "text/html; charset=utf-8"
 JSON = "application/json; charset=utf-8"
 
