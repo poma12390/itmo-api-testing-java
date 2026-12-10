@@ -43,6 +43,7 @@ Fossify Notes — приложение для текстовых заметок 
 устанавливает APK и запускает `connectedDebugAndroidTest`.
 
 ```bash
+export JAVA_HOME=/path/to/jdk-17
 export ANDROID_HOME=/path/to/android-sdk
 mobile/android/run-tests.sh
 ```
@@ -69,9 +70,14 @@ arm64-v8a) — **5 прошли, 0 упали, 0 пропущены**. JUnit з�
 [Подтверждение удаления в MOB-03](evidence/delete-confirmation.png) ·
 [Состояние чекбоксов после перезапуска в MOB-04](evidence/checklist.png)
 
-[GitHub Actions](../../.github/workflows/android-tests.yml) запускает тесты
-на Linux с KVM, эмулятором Pixel 6 и образом Android 35 x86_64. Шаг загрузки
-артефактов выполняется при любом результате запуска.
+В CI на Linux с KVM и эмулятором Pixel 6 (Android 15, API 35, x86_64)
+**5 прошли, 0 упали, 0 пропущены**. JUnit зафиксировал 131,7 секунды на тесты.
+[Прогон GitHub Actions](https://github.com/poma12390/itmo-api-testing-java/actions/runs/48641043152) ·
+[JUnit XML из CI](evidence/ci-junit.xml) ·
+[Скриншоты, логи и отчёты CI](https://github.com/poma12390/itmo-api-testing-java/actions/runs/48641043152/artifacts/16451919369)
+
+[Workflow](../../.github/workflows/android-tests.yml) загружает артефакты
+при любом результате запуска.
 
 | Артефакт | Путь после локального прогона |
 | --- | --- |
