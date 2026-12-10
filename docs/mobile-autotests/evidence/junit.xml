@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="ru.itmo.mobile.NotesUiTest" tests="5" failures="0" errors="0" skipped="0" time="84.479" timestamp="2026-12-10T20:30:35" hostname="localhost">
+  <properties>
+    <property name="device" value="homework9(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":" />
+  </properties>
+  <testcase name="preservesBodyWhenRenamingNote" classname="ru.itmo.mobile.NotesUiTest" time="12.066" />
+  <testcase name="keepsSeparateNotesWithSimilarTitlesAfterRestart" classname="ru.itmo.mobile.NotesUiTest" time="19.787" />
+  <testcase name="keepsNoteOnCancelAndRemovesOnlyConfirmedNote" classname="ru.itmo.mobile.NotesUiTest" time="20.79" />
+  <testcase name="persistsOnlySelectedChecklistItem" classname="ru.itmo.mobile.NotesUiTest" time="14.681" />
+  <testcase name="autosavesDraftWhenInterruptedByHome" classname="ru.itmo.mobile.NotesUiTest" time="15.625" />
+</testsuite>
