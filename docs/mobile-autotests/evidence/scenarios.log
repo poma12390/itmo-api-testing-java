@@ -1,0 +1,14 @@
+12-10 23:29:11.235  3183  3196 I NotesE2E: preservesBodyWhenRenamingNote START
+12-10 23:29:23.288  3183  3196 I NotesE2E: preservesBodyWhenRenamingNote PASS
+12-10 23:29:23.293  3183  3196 I NotesE2E: keepsSeparateNotesWithSimilarTitlesAfterRestart START
+12-10 23:29:43.112  3183  3196 I NotesE2E: keepsSeparateNotesWithSimilarTitlesAfterRestart PASS
+12-10 23:29:43.115  3183  3196 I NotesE2E: keepsNoteOnCancelAndRemovesOnlyConfirmedNote START
+12-10 23:29:54.367  3183  3196 I NotesE2E: keepsNoteOnCancelAndRemovesOnlyConfirmedNote CHECKPOINT delete-confirmation
+12-10 23:30:03.877  3183  3196 I NotesE2E: keepsNoteOnCancelAndRemovesOnlyConfirmedNote PASS
+12-10 23:30:03.880  3183  3196 I NotesE2E: persistsOnlySelectedChecklistItem START
+12-10 23:30:18.559  3183  3196 I NotesE2E: persistsOnlySelectedChecklistItem PASS
+12-10 23:30:18.561  3183  3196 I NotesE2E: autosavesDraftWhenInterruptedByHome START
+12-10 23:30:23.959  3183  3196 I NotesE2E: autosavesDraftWhenInterruptedByHome CHECKPOINT editing
+12-10 23:30:25.990  3183  3196 I NotesE2E: autosavesDraftWhenInterruptedByHome CHECKPOINT launcher
+12-10 23:30:26.943  3183  3196 I NotesE2E: autosavesDraftWhenInterruptedByHome CHECKPOINT resumed
+12-10 23:30:34.206  3183  3196 I NotesE2E: autosavesDraftWhenInterruptedByHome PASS

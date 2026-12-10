@@ -1,0 +1,9 @@
+Fossify Notes release: 1.7.0
+SHA-256: 5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced
+Serial: emulator-5560
+ro.product.model=Android SDK built for arm64
+ro.build.version.release=15
+ro.build.version.sdk=35
+ro.product.cpu.abi=arm64-v8a
+    versionCode=13 minSdk=26 targetSdk=36
+    versionName=1.7.0

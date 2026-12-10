@@ -12,6 +12,7 @@
 | [ДЗ №6](docs/test-patterns/README.md) | Паттерны автотестов в сценариях создания и замены задачи |
 | [ДЗ №7](docs/locators/README.md) | CSS- и XPath-локаторы Swagger UI |
 | [ДЗ №8](docs/mobile-testing/README.md) | Логи, HTTPS-трафик и UI мобильного приложения |
+| [ДЗ №9](docs/mobile-autotests/README.md) | Android, UI Automator, GitHub Actions |
 
 ## Запуск
 
