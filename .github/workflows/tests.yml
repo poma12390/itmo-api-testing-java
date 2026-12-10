@@ -84,7 +84,10 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -no-snapshot -no-audio -no-boot-anim
-          script: mobile/android/run-tests.sh
+          script: |
+            adb shell am force-stop com.android.launcher3
+            adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
+            mobile/android/run-tests.sh
       - name: Upload reports and device evidence
         if: always()
         uses: actions/upload-artifact@v4
