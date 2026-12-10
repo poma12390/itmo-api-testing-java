@@ -19,7 +19,6 @@ jobs:
       matrix:
         java: ["21", "25"]
     env:
-      MAVEN_USER_HOME: ${{ github.workspace }}/.m2
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.tools/ms-playwright
     steps:
       - uses: actions/checkout@v5
@@ -37,20 +36,21 @@ jobs:
           path: .tools/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pom.xml') }}
       - name: Install Chromium and Linux dependencies
-        run: ./mvnw -B --no-transfer-progress exec:java -Dexec.args="install --with-deps chromium"
+        run: mvn -B --no-transfer-progress exec:java -Dexec.args="install --with-deps chromium"
       - name: Build and test API and UI
-        run: ./mvnw -B --no-transfer-progress -Pui verify
+        run: mvn -B --no-transfer-progress -Pui verify
       - name: Collect coverage after a failed test run
         if: failure()
         run: |
           if [[ -f target/jacoco.exec && ! -f target/site/jacoco/jacoco.xml ]]; then
-            ./mvnw -B --no-transfer-progress jacoco:report
+            mvn -B --no-transfer-progress jacoco:report
           fi
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-reports-java-${{ matrix.java }}
+          overwrite: true
           path: |
             target/surefire-reports/
             target/failsafe-reports/
@@ -91,6 +91,7 @@ jobs:
         with:
           name: test-reports-android-35
           retention-days: 30
+          overwrite: true
           path: |
             target/mobile-autotests/
             mobile/android/build/outputs/androidTest-results/connected/
@@ -126,8 +127,8 @@ jobs:
         run: python3 .github/prepare-allure.py target/ci-artifacts target/allure-results >> "$GITHUB_STEP_SUMMARY"
       - name: Generate the Allure dashboard
         run: |
-          curl --fail --silent --show-error --retry 3 \
-            "https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/$ALLURE_VERSION/allure-commandline-$ALLURE_VERSION.zip" \
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://github.com/allure-framework/allure2/releases/download/$ALLURE_VERSION/allure-$ALLURE_VERSION.zip" \
             -o target/allure.zip
           unzip -q target/allure.zip -d target
           "target/allure-$ALLURE_VERSION/bin/allure" generate --single-file \
