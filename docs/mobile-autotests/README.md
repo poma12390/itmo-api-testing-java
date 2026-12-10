@@ -76,7 +76,7 @@ arm64-v8a) — **5 прошли, 0 упали, 0 пропущены**. JUnit з�
 [JUnit XML из CI](evidence/ci-junit.xml) ·
 [Скриншоты, логи и отчёты CI](https://github.com/poma12390/itmo-api-testing-java/actions/runs/48641043152/artifacts/16451919369)
 
-[Workflow](../../.github/workflows/android-tests.yml) загружает артефакты
+[Workflow](../../.github/workflows/tests.yml) загружает артефакты
 при любом результате запуска.
 
 | Артефакт | Путь после локального прогона |
